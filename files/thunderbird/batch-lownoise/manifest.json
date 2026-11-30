@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Batch & Low Noise",
+  "description": "Holds new mail until set delivery times and sorts automated mail out of the inbox. Rules live in config.json (dotfiles).",
+  "version": "1.0.0",
+  "browser_specific_settings": {
+    "gecko": { "id": "batch-lownoise@dotfiles.local", "strict_min_version": "128.0" }
+  },
+  "background": { "scripts": ["background.js"] },
+  "action": { "default_title": "Deliver held mail now", "default_icon": "icon.svg" },
+  "icons": { "64": "icon.svg" },
+  "permissions": [
+    "accountsRead", "accountsFolders", "messagesRead", "messagesMove",
+    "storage", "alarms", "notifications"
+  ]
+}

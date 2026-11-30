@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Notify when firmware updates are available (managed by setup.sh; installs nothing)
+json="$(fwupdmgr get-updates --json --no-unreported-check 2>/dev/null)" || exit 0
+names="$(python3 -I -c "
+import json, sys
+try:
+    devices = json.loads(sys.stdin.read() or \"{}\").get(\"Devices\", [])
+except ValueError:
+    devices = []
+print(\", \".join(d[\"Name\"] for d in devices if d.get(\"Releases\")))
+" <<<"$json")"
+if [[ -n "$names" ]]; then
+  notify-send -a Firmware -i software-update-available \
+    "Firmware updates available" "$names. Run: fwupdmgr update"
+fi

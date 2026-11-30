@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tailscale
+Comment=Tailscale tray icon
+Exec=sh -c 'command -v tailscale >/dev/null && exec tailscale systray'
+Icon=network-vpn
+Terminal=false
+NoDisplay=true
+X-KDE-autostart-phase=2

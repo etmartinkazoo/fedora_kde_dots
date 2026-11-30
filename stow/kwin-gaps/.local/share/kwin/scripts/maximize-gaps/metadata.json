@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Id": "maximize-gaps",
+    "Name": "Maximize with gaps",
+    "Description": "Maximized windows keep a small gap from the screen edges and panel",
+    "Version": "1.0",
+    "License": "MIT",
+    "EnabledByDefault": false
+  },
+  "X-Plasma-API": "javascript",
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "KPackageStructure": "KWin/Script"
+}

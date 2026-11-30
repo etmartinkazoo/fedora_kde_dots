@@ -1,0 +1,14 @@
+{
+  "releaseTimes": ["08:00", "10:00", "12:00", "14:00", "16:00"],
+  "heldFolder": "Held",
+  "folders": {
+    "receipts": "Receipts",
+    "notifications": "Notifications",
+    "newsletters": "Newsletters"
+  },
+  "vip": [],
+  "keepInInbox": [],
+  "receiptSubject": "\\b(receipt|invoice|your order|order (confirmation|confirmed|#|number)|payment (received|confirmation|successful)|has shipped|shipping confirmation|out for delivery|was delivered|refund)\\b",
+  "notificationSender": "^(no-?reply|do-?not-?reply|donotreply|notifications?|notify|alerts?|updates?|mailer-daemon|postmaster|bounce[s]?|automated|system)\\b",
+  "notifyOnDelivery": true
+}

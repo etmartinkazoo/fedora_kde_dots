@@ -1,0 +1,16 @@
+# If xdg-desktop-portal was started outside the Plasma session (possible
+# because the user manager lingers for Rex), it falls back to the GTK backend
+# and lacks GlobalShortcuts, so apps like Hex can't bind shortcuts. Restart it
+# at login once the session is up so it picks the KDE backend, then restart
+# Hex so it binds its shortcuts (it doesn't retry promptly on its own).
+[Unit]
+Description=Restart xdg-desktop-portal if it started outside the Plasma session
+After=plasma-workspace.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'busctl --user introspect org.freedesktop.portal.Desktop /org/freedesktop/portal/desktop | grep -q "^org.freedesktop.portal.GlobalShortcuts " || { systemctl --user restart xdg-desktop-portal.service; systemctl --user try-restart hex.service; }'
+
+[Install]
+WantedBy=plasma-workspace.target

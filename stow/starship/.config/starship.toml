@@ -1,0 +1,26 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# Two-line prompt: context on the first line, input on the second.
+add_newline = true
+format = """
+$directory$git_branch$git_state$git_status$nodejs$ruby$rust$cmd_duration
+$character"""
+
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+
+[cmd_duration]
+min_time = 2_000
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"

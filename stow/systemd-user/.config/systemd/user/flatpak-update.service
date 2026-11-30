@@ -1,0 +1,6 @@
+[Unit]
+Description=Update user Flatpak apps
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak update --user -y --noninteractive

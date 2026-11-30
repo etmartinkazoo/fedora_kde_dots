@@ -1,0 +1,13 @@
+# Global tool versions (managed by dotfiles). `mise up` upgrades within "latest".
+[tools]
+node = "latest"
+ruby = "latest"
+rust = "latest"
+# Language servers for Neovim
+"npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"
+"aqua:LuaLS/lua-language-server" = "latest"
+
+[settings]
+# Prebuilt binaries only (no compiling Ruby from source)
+ruby.compile = false
